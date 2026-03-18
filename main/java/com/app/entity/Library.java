@@ -33,17 +33,13 @@ import lombok.Setter;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class Library {
+public class Library extends BaseEntity{
 
-    @Id
-    @GeneratedValue
-    @Column(columnDefinition = "UUID")
-    private UUID id;
 
     @Column(nullable = false)
     private String name;
 
-    @Column(nullable = false, length = 20)
+    @Column(nullable = false, length = 200)
     private String code;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)

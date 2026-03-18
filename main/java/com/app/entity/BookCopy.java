@@ -40,12 +40,9 @@ import lombok.Setter;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class BookCopy {
+public class BookCopy extends BaseEntity  {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.UUID)
-    private UUID id;
-    
+
     @Version
     @Column(nullable = false)
     private Long version = 0L;
@@ -67,7 +64,7 @@ public class BookCopy {
         nullable = false,
         foreignKey = @ForeignKey(name = "fk_book_copy_book")
     )
-    private Book book;
+    private Book book;  
     
     @PrePersist
     public void prePersist() {

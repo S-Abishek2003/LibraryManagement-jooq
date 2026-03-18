@@ -1,46 +1,49 @@
 package com.app.entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 import lombok.*;
-import org.hibernate.annotations.CreationTimestamp;
-import org.hibernate.annotations.UpdateTimestamp;
 
+import org.hibernate.annotations.DynamicUpdate;
+
+import java.io.Serializable;
 import java.math.BigDecimal;
-import java.time.OffsetDateTime;
 import java.util.List;
-import java.util.UUID;
 
 @Entity
 @Table(name = "books",
-       indexes = {
-           @Index(name = "idx_books_library", columnList = "library_id"),
-           @Index(name = "idx_books_isbn", columnList = "library_id,isbn")
-       })
+        indexes = {
+                @Index(name = "idx_books_library", columnList = "library_id"),
+                @Index(name = "idx_books_isbn", columnList = "library_id,isbn")
+        })
 @Getter
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class Book {
+@DynamicUpdate
+public class Book extends BaseEntity {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.UUID)
-    private UUID id;
-    
     @Version
     private Long version;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "library_id", nullable = false)
+    @NotNull(message = "Library is required")
     private Library library;
 
     @Column(nullable = false, length = 500)
+    @NotNull(message = "Title is required")
+    @Size(max = 500)
     private String title;
 
     @Column(length = 20)
+    @Size(max = 20)
     private String isbn;
 
     @Column(length = 500)
+    @Size(max = 500)
     private String authors;
 
     @Column(length = 255)
@@ -87,11 +90,4 @@ public class Book {
     @Builder.Default
     private Integer availableCopies = 0;
 
-    @CreationTimestamp
-    @Column(name = "created_at", updatable = false)
-    private OffsetDateTime createdAt;
-
-    @UpdateTimestamp
-    @Column(name = "updated_at")
-    private OffsetDateTime updatedAt;
 }

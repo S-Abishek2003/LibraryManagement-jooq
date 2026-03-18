@@ -1,18 +1,27 @@
 package com.app.dto;
 
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
 import java.util.Map;
 
-import jakarta.validation.constraints.NotBlank;
-import lombok.Data;
-
-
 @Data
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
+
 public class InstitutionRequestDTO {
 
-    @NotBlank
+    @NotBlank(message = "Name is required")
+    @Size(max = 100)
     private String name;
 
-    @NotBlank
+    @NotBlank(message = "Slug is required")
+    @Size(max = 100)
     private String slug;
 
     private String logoUrl;
